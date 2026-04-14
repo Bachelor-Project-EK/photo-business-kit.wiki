@@ -1,3 +1,4 @@
+# Welcome to photo‐business‐kit 
 A photography booking system built as a bachelor project.
 Clients submit event requests that go through an admin approval flow,
 and delivered work is organised into a structured portfolio with album-based photo presentation.
