@@ -1,5 +1,3 @@
-# Kanban board & estimation
-
 We use a Kanban board to manage work in progress and Fibonacci numbers to estimate task size.
 
 ---
