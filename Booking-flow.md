@@ -1,1 +1,0 @@
-_**How event requests move from submission to approval**_
