@@ -15,7 +15,7 @@ and give photography businesses a clean, manageable system.
 - [Tools & setup](./tools-and-setup) — How to get the project running locally
 - [Booking flow](./booking-flow) — How event requests move from submission to approval
 - [Portfolio & albums](./portfolio-and-albums) — How photos are structured and presented
-
+- [Priority — MoSCoW method](./priority-moscow) — How we label and rank features before planning
 ---
 
 > 💡 **Contributing to this wiki?**
