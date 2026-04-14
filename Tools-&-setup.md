@@ -1,1 +1,0 @@
-How to get the project running locally
