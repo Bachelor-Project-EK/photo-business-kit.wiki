@@ -1,1 +1,0 @@
-**_Goals, scope, and architecture decisions_**
