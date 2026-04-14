@@ -1,0 +1,1 @@
+_**How photos are structured and presented**_
