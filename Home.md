@@ -12,12 +12,12 @@ and give photography businesses a clean, manageable system.
 ## What you'll find in this wiki
 
 - [Kanban board & estimation](./01_Kanban-and-estimation) — How we plan and size tasks using Fibonacci story points
-- [Project overview](./02_project-overview) — Goals, scope, and architecture decisions
-- [Tools & setup](./tools-and-setup) — How to get the project running locally
-- [Booking flow](./booking-flow) — How event requests move from submission to approval
-- [Portfolio & albums](./portfolio-and-albums) — How photos are structured and presented
-- [Priority — MoSCoW method](./priority-moscow) — How we label and rank features before planning
-- [Testing strategy](./testing-strategy) — How we ensure quality with unit and integration tests
+- [Project overview](./02_Project-overview) — Goals, scope, and architecture decisions
+- [Tools & setup](./03_Tools-and-setup) — How to get the project running locally
+- [Booking flow](./04_Booking-flow) — How event requests move from submission to approval
+- [Portfolio & albums](./05_Portfolio-and-albums) — How photos are structured and presented
+- [Priority — MoSCoW method](./06_Priority-moscow) — How we label and rank features before planning
+- [Testing strategy](./07_Testing-strategy) — How we ensure quality with unit and integration tests
 
 ---
 
