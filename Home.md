@@ -11,7 +11,7 @@ and give photography businesses a clean, manageable system.
 
 ## What you'll find in this wiki
 
-- [Kanban board & estimation](./Kanban and estimation) — How we plan and size tasks using Fibonacci story points
+- [Kanban board & estimation](./01_Kanban-and-estimation) — How we plan and size tasks using Fibonacci story points
 - [Project overview](./project-overview) — Goals, scope, and architecture decisions
 - [Tools & setup](./tools-and-setup) — How to get the project running locally
 - [Booking flow](./booking-flow) — How event requests move from submission to approval
