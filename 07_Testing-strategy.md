@@ -61,23 +61,26 @@ Photos kan have forskellige formater og formål, derfor kan det været relevant 
 
 ### Typical JPEG file sizes from popular cameras
 
-| Kameraproducent & Model | Megapixels (MP) | Pixel-opløsning | Officiel JPEG-størrelse (Høj kvalitet) | Direkte link til officiel kilde                                                                             |
-| :---------------------- | :-------------- | :-------------- | :------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| **Canon EOS R6**        | 20,1 MP         | 5472 × 3648 px  | **10.4 MB** (Large/Fine)               | [Canon R6 Manual](https://cam.start.canon/en/C022/manual/html/UG-11_Reference_0090.html)                    |
-| **Nikon Z6 II**         | 24,5 MP         | 6048 × 4024 px  | **11,7 MB – 15,7 MB** (Fine)           | [Nikon Z6 II Technical Notes](https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_11.html) |
-| **Sony Alpha 7 IV**     | 33,0 MP         | 7008 × 4672 px  | **9,0 MB – 16,0 MB** (Fine/Extra Fine) | [Sony a7 IV Help Guide](https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000659393.html)               |
-| **Fujifilm X-T5**       | 40,2 MP         | 7728 × 5152 px  | **12,0 MB – 14,0 MB** (Large/Fine)     | [Fujifilm X-T5 Guide](https://fujifilm-x.com)                                                               |
+| Kameraproducent & Model | Megapixels (MP) | Pixel-opløsning | Direkte link til officiel kilde                                                                             |
+| :---------------------- | :-------------- | :-------------- | :---------------------------------------------------------------------------------------------------------- |
+| **Canon R6 Mark III**   | 32,3 MP         | 6960 × 4640 px  | [Canon R6 Manual](https://cam.start.canon/en/C022/manual/html/UG-11_Reference_0090.html)                    |
+| **Nikon Z6 II**         | 24,3 MP         | 6048 × 4024 px  | [Nikon Z6 II Technical Notes](https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_11.html) |
+| **Sony Alpha 7 IV**     | 33,0 MP         | 7008 × 4672 px  | [Sony a7 IV Help Guide](https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000659393.html)               |
+| **Fujifilm X-T5**       | 40,2 MP         | 7728 × 5152 px  | [Fujifilm X-T5 Guide](https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/)              |
 
 ### Photo fields and validation rules
 
-| Field               | Valid partition                       | Invalid partition                                                           | Boundary values                                                                       |
-| ------------------- | ------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `AlbumId`           | Eksisterende `Albums.Id`              | Ikke-eksisterende album,`Guid.Empty`                                        | Eksisterende `AlbumId`, `Guid.Empty`                                                  |
-| `Files`             | Én eller flere JPEG-filer             | `null`, tom liste, tom fil, ikke-understøttet format, ugyldig JPEG-signatur | 1 fil, max antal filer, max antal filer + 1                                           |
-| `FileName`          | Filnavn med `.jpg` eller `.jpeg`      | Filnavn uden extension, `.png`, `.gif`, `.webp`, ugyldige/særlige tegn      | `a.jpg`, `photo.jpeg`, filnavn med 255 tegn inkl. extension, 256 tegn inkl. extension |
-| `FileSize`          | Filstørrelse inden for tilladt grænse | 0 bytes, større end maks. tilladt størrelse                                 | 0 bytes, 1 byte, 50 MB, 50 MB + 1 byte                                                |
-| `ContentType`       | `image/jpeg`                          | `image/png`, `application/pdf`, tom/null content type                       | `image/jpeg`, tom tekst                                                               |
-| `BlobName` / `Link` | Gyldig blob-sti genereret af systemet | Tom/null efter upload, manuelt indsendt link fra klient                     | `albums/{albumId}/photos/{photoId}.jpg`, tom tekst                                    |
+| Field                           | Valid partition                                              | Invalid partition                                                             | Boundary values                                                                       |
+| ------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `AlbumId`                       | Eksisterende `Albums.Id`                                     | Ikke-eksisterende album,`Guid.Empty`                                          | Eksisterende `AlbumId`, `Guid.Empty`                                                  |
+| `Files`                         | Én eller flere JPEG-filer                                    | `null`, tom liste, tom fil, ikke-understøttet format, ugyldig JPEG-signatur   | 1 fil, max antal filer, max antal filer + 1                                           |
+| `FileName`                      | Filnavn med `.jpg` eller `.jpeg`                             | Filnavn uden extension, `.png`, `.gif`, `.webp`, ugyldige/særlige tegn        | `a.jpg`, `photo.jpeg`, filnavn med 255 tegn inkl. extension, 256 tegn inkl. extension |
+| `AllowedCharacters on FileName` | Kun tilladte tegn i filnavnet                                | Ugyldige eller særlige tegn, eksempelvis `<`, `>`, `?`, `*`, `/`, `\`, `:`    | `photo-01.jpg`, `customer_photo.jpg`, `photo<script>.jpg`                             |
+| `FileSize`                      | Filstørrelse inden for tilladt grænse                        | 0 bytes, større end maks. tilladt størrelse                                   | 0 bytes, 1 byte, 50 MB, 50 MB + 1 byte                                                |
+| `TotalUploadSize`               | Samlet uploadstørrelse på maks. 250 MB uanset antal billeder | Samlet uploadstørrelse over 250 MB                                            | 0 MB , 1 MB, 250 MB + 1 byte                                                          |
+| `ContentType`                   | `image/jpeg`                                                 | `image/png`, `application/pdf`, tom/null content type                         | `image/jpeg`, tom tekst                                                               |
+| `JpegSignature`                 | Gyldig JPEG-signatur `0xFF, 0xD8, 0xFF`                      | Filen har `.jpg` eller `.jpeg`, men forkert signatur `0x00, 0x01, 0x02, 0x03` | Gyldig JPEG-header, ugyldig byte-header                                               |
+| `BlobName` / `Link`             | Gyldig blob-sti genereret af systemet                        | Tom/null efter upload, manuelt indsendt link fra klient                       | `albums/{albumId}/photos/{photoId}.jpg`, tom tekst                                    |
 
 ## dbo.Albums
 
